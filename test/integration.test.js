@@ -8,7 +8,7 @@ const appTester = zapier.createAppTester(App);
 zapier.tools.env.inject();
 
 const authData = { api_key: process.env.API_KEY };
-const IMG = 'https://pixelpanda.ai/static/images/landing/before-after/shoe-before.jpg';
+const IMG = 'https://pixelpanda.ai/static/images/ai-photo-studio-gallery-01-before.webp';
 const live = process.env.API_KEY ? describe : describe.skip;
 
 live('PixelPanda Zapier (live)', () => {
