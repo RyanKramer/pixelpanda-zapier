@@ -44,7 +44,7 @@ const AD_PACK_SAMPLE = {
   ugc_script: 'Okay so I finally tried these and honestly...',
   ugc_video_url: 'https://cdn.pixelpanda.ai/adpack/2026/08/23/ugc.mp4',
   static_ads: [{ platform: 'instagram', image_url: 'https://cdn.pixelpanda.ai/adpack/2026/08/23/ad_instagram.png' }, { platform: 'tiktok', image_url: 'https://cdn.pixelpanda.ai/adpack/2026/08/23/ad_tiktok.png' }],
-  captions: ['Meet the sneaker that does it all.', 'Comfort, sustainably made.', 'Your new everyday shoe.'],
+  captions: [{ platform: 'instagram', caption: 'Meet the sneaker that does it all.' }, { platform: 'tiktok', caption: 'Comfort, sustainably made.' }, { platform: 'facebook', caption: 'Your new everyday shoe.' }],
   error_message: null, credits_used: 59,
 };
 
@@ -95,9 +95,11 @@ const findAdPack = {
     inputFields: [{ key: 'job_id', label: 'Job ID', type: 'integer', required: true }],
     perform: async (z, bundle) => {
       const j = await api.get(z, bundle, `/ad-pack/${bundle.inputData.job_id}`);
-      return [{ ...j, static_ad_urls: (j.static_ads || []).map((a) => (a && (a.image_url || a.url)) || a).filter(Boolean) }];
+      return [{ ...j,
+        static_ad_urls: (j.static_ads || []).map((a) => (a && (a.image_url || a.url)) || a).filter(Boolean),
+        caption_texts: (j.captions || []).map((c) => (c && c.caption) || c).filter(Boolean) }];
     },
-    sample: { ...AD_PACK_SAMPLE, static_ad_urls: AD_PACK_SAMPLE.static_ads.map((a) => a.image_url) },
+    sample: { ...AD_PACK_SAMPLE, static_ad_urls: AD_PACK_SAMPLE.static_ads.map((a) => a.image_url), caption_texts: AD_PACK_SAMPLE.captions.map((c) => c.caption) },
     outputFields: [
       { key: 'job_id', label: 'Job ID', type: 'integer' },
       { key: 'status', label: 'Status', type: 'string' },
@@ -106,7 +108,7 @@ const findAdPack = {
       { key: 'ugc_video_url', label: 'UGC Video URL', type: 'string' },
       { key: 'ugc_script', label: 'UGC Script', type: 'string' },
       { key: 'static_ad_urls[]', label: 'Static Ad URLs', type: 'string' },
-      { key: 'captions[]', label: 'Captions', type: 'string' },
+      { key: 'caption_texts[]', label: 'Captions', type: 'string' },
       { key: 'credits_used', label: 'Credits Used', type: 'integer' },
     ],
   },
