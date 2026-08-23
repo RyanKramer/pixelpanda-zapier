@@ -8,7 +8,6 @@ const scenesFromUrl = {
   display: {
     label: 'Generate Product Photos From Image URL',
     description: 'Turn one product image into lifestyle/studio scene photos — no setup, just a URL. (1 credit per photo) Returns result URLs when done within ~25s; otherwise a Job ID for the "Find Generation Job" step or the "Generation Job Completed" trigger.',
-    important: true,
   },
   operation: {
     inputFields: [
@@ -55,7 +54,6 @@ const adPack = {
   display: {
     label: 'Create Ad Pack From Product URL',
     description: 'Paste a product page URL → 6 scene photos, a lip-synced UGC video, 8 platform-sized static ads and 3 captions. (59 credits with video, 9 without) Takes 3–8 minutes: add a Delay, then "Find Ad Pack" to collect everything.',
-    important: true,
   },
   operation: {
     inputFields: [
