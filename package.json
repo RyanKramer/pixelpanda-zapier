@@ -1,0 +1,23 @@
+{
+  "name": "pixel-panda",
+  "version": "1.1.0",
+  "description": "PixelPanda: AI product photos, avatars, UGC video, background removal, upscaling and more — straight from your Zaps.",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --testTimeout 10000"
+  },
+  "engines": {
+    "node": ">=v22",
+    "npm": ">=5.6.0"
+  },
+  "dependencies": {
+    "zapier-platform-core": "18.6.0"
+  },
+  "devDependencies": {
+    "jest": "^29.6.0"
+  },
+  "private": true,
+  "zapier": {
+    "convertedByCLIVersion": "19.1.0"
+  }
+}
