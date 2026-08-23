@@ -1,3 +1,9 @@
+## 1.2.0
+
+* New action create/product_photos_from_url: one image URL in, lifestyle/studio scene photos out — no product setup.
+* New action create/ad_pack_from_url: paste a product page URL, get scene photos + UGC video + 8 static ads + captions.
+* New search search/find_ad_pack to collect a finished ad pack.
+
 ## 1.1.0
 
 * New actions: Remove Background, Make Transparent, Enhance Photo, Unblur, Remove Text, Edit Image With AI, Replace Background, Apply Art Style, Colorize, Convert Format, Image to Prompt, Create Product, Generate Product Scenes, Generate Product Photo With Model, Generate Virtual Try-On, Generate Avatar, Generate UGC Video.
