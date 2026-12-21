@@ -1,3 +1,7 @@
+## 1.2.1
+
+- Image URL fields now accept a list of URLs (for example every image of a Shopify product) and use the first one, instead of failing the step.
+
 ## 1.2.0
 
 * New action create/product_photos_from_url: one image URL in, lifestyle/studio scene photos out — no product setup.
