@@ -10,6 +10,14 @@ const lists = require('./triggers/lists');
 
 const byKey = (list) => Object.fromEntries(list.map((x) => [x.key, x]));
 
+const { withSingleImage } = require('./lib/api');
+// Every action takes one image; see firstUrl in lib/api.js.
+const singleImage = (list) => list.map((c) => (
+  typeof c.operation.perform === 'function'
+    ? { ...c, operation: { ...c.operation, perform: withSingleImage(c.operation.perform) } }
+    : c
+));
+
 module.exports = {
   version: require('./package.json').version,
   platformVersion: require('zapier-platform-core').version,
@@ -19,5 +27,5 @@ module.exports = {
   triggers: byKey([jobCompleted, ...lists]),
   flags: { cleanInputData: false },
   searches: byKey([...searches, ...quick.searches]),
-  creates: byKey([...quick.creates, ...processing, imageToPrompt, ...generation]),
+  creates: byKey(singleImage([...quick.creates, ...processing, imageToPrompt, ...generation])),
 };

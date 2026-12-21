@@ -1,6 +1,6 @@
 {
   "name": "pixel-panda",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "PixelPanda: AI product photos, avatars, UGC video, background removal, upscaling and more — straight from your Zaps.",
   "main": "index.js",
   "scripts": {
